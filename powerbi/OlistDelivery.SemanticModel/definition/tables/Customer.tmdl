@@ -1,0 +1,66 @@
+table Customer
+	lineageTag: 09faefd4-3fd6-516a-b435-959e973dbde3
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: adfd1a80-1c6b-54b9-b023-8a151b758e2b
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Customer Unique ID'
+		dataType: string
+		isHidden
+		lineageTag: 1a18f718-a096-5a6c-b34f-3ead2bd5ce05
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Customer City'
+		dataType: string
+		lineageTag: 6029d79b-1c7e-516e-9705-3093334fe33c
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = User
+
+	column 'Customer State Code'
+		dataType: string
+		lineageTag: 4ea0a754-b1ff-546b-b4c9-a6c5c397a94c
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = User
+
+	column 'Customer State'
+		dataType: string
+		lineageTag: 461af476-a850-57a8-adde-321dc310dff2
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = User
+
+	column 'Customer Region'
+		dataType: string
+		lineageTag: 1e8fbad5-ae06-537b-968f-885e8c28ace0
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DatabaseName),
+				    Data = Source{[Schema="rpt",Item="dim_customer"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

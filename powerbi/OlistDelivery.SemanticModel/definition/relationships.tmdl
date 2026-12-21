@@ -1,0 +1,16 @@
+relationship 6992b922-70be-5f46-af65-b6fd295d9fed
+	fromColumn: Delivery.'Order Date'
+	toColumn: Date.Date
+
+relationship b9fd7f42-ea00-5b26-b3d2-a21a69b4972b
+	fromColumn: Delivery.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 78b17a37-b858-5449-bb1a-e9614b71dff5
+	fromColumn: Delivery.'Seller Key'
+	toColumn: Seller.'Seller Key'
+
+relationship 7e8e6705-2b5b-5d40-a334-fade45a7c925
+	fromColumn: Delivery.'Product Key'
+	toColumn: Product.'Product Key'
+

@@ -1,0 +1,215 @@
+table Delivery
+	lineageTag: 54d7c603-c48a-5e08-a398-977ceb79a17b
+
+	column 'Order ID'
+		dataType: string
+		isHidden
+		lineageTag: 24576ee4-8a7a-5ca1-9d0d-7e1a442f54d5
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Order Date'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 923f070e-bdc1-5b47-82c5-552212ff9b97
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 00f0ece2-dff3-598e-bc3f-e37c7a6e790f
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Seller Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3cbe0167-83cf-5d23-84be-b2a70994863c
+		summarizeBy: none
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3ebdc7ee-b76a-527e-a12d-2eaecf566796
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Product Value'
+		dataType: double
+		isHidden
+		lineageTag: 5520b7a4-ebcc-5118-8bfc-89206bdda35a
+		summarizeBy: none
+		sourceColumn: product_value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Freight Value'
+		dataType: double
+		isHidden
+		lineageTag: f395f7d4-614c-5497-aadd-7b9a3d346062
+		summarizeBy: none
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Distance Km'
+		dataType: double
+		isHidden
+		lineageTag: ed19b89c-2d59-50be-b886-f71a38f213c8
+		summarizeBy: none
+		sourceColumn: distance_km
+
+		annotation SummarizationSetBy = User
+
+	column 'Total Days'
+		dataType: double
+		isHidden
+		lineageTag: 002f167e-8331-5cd9-9156-bc19731f8ab1
+		summarizeBy: none
+		sourceColumn: total_days
+
+		annotation SummarizationSetBy = User
+
+	column 'Promised Days'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 85b09281-4c02-5fd9-b1d6-7bdbecf0a30d
+		summarizeBy: none
+		sourceColumn: promised_days
+
+		annotation SummarizationSetBy = User
+
+	column 'Approval Days Raw'
+		dataType: double
+		isHidden
+		lineageTag: 4af9ebdc-45bd-5230-8f6c-4d1985914261
+		summarizeBy: none
+		sourceColumn: approval_days
+
+		annotation SummarizationSetBy = User
+
+	column 'Seller Days Raw'
+		dataType: double
+		isHidden
+		lineageTag: 018dc7c5-6943-5503-86a6-e1df712a1e17
+		summarizeBy: none
+		sourceColumn: seller_days
+
+		annotation SummarizationSetBy = User
+
+	column 'Transit Days Raw'
+		dataType: double
+		isHidden
+		lineageTag: 353fc9d6-d290-564b-b95d-76ef2f757a75
+		summarizeBy: none
+		sourceColumn: transit_days
+
+		annotation SummarizationSetBy = User
+
+	column 'Delay Days'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8b80d940-3059-5586-a579-d0e800a84bd3
+		summarizeBy: none
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Late'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bcd30929-dea7-5c79-96b3-5189e71add3d
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = User
+
+	column 'Delivery Result'
+		dataType: string
+		lineageTag: 0ea9fdec-9a59-5e9b-bcc6-42b1e3b72a57
+		summarizeBy: none
+		sourceColumn: delivery_result
+
+		annotation SummarizationSetBy = User
+
+	column 'Delay Cause'
+		dataType: string
+		lineageTag: cef90aa7-24b5-5b98-8b76-1538b2b25896
+		summarizeBy: none
+		sourceColumn: delay_cause
+
+		annotation SummarizationSetBy = User
+
+	column 'Review Score'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 59af5b5d-aea2-50d2-8071-4753e2ba9cfe
+		summarizeBy: none
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = User
+
+	column Route
+		dataType: string
+		lineageTag: 5b0f54d4-c4bd-53f3-9c74-3149421cbe76
+		summarizeBy: none
+		sourceColumn: route
+
+		annotation SummarizationSetBy = User
+
+	column 'Delay Bucket'
+		dataType: string
+		lineageTag: ebf4323a-db9f-5fec-bde6-f28175bf8eb2
+		summarizeBy: none
+		sourceColumn: delay_bucket
+		sortByColumn: 'Delay Bucket Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Delay Bucket Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2dfa795c-11b7-5b61-a42a-bafaf3afd2b0
+		summarizeBy: none
+		sourceColumn: delay_bucket_order
+
+		annotation SummarizationSetBy = User
+
+	partition Delivery = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DatabaseName),
+				    Data = Source{[Schema="rpt",Item="fact_delivery"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

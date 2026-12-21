@@ -1,0 +1,65 @@
+table Seller
+	lineageTag: 5c6938e0-179e-5d0a-ac5b-e6644153e794
+
+	column 'Seller Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: bc32291b-2a0a-566f-8291-831d7cac645b
+		summarizeBy: none
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Seller Code'
+		dataType: string
+		lineageTag: cb0ad005-ee14-55b1-a881-14df743b0d72
+		summarizeBy: none
+		sourceColumn: seller_code
+
+		annotation SummarizationSetBy = User
+
+	column 'Seller City'
+		dataType: string
+		lineageTag: c3b1c20d-22a1-5306-b153-ed6ad6a9ef41
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = User
+
+	column 'Seller State Code'
+		dataType: string
+		lineageTag: 684a2344-3286-5040-8ea6-6f04c85956d3
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = User
+
+	column 'Seller State'
+		dataType: string
+		lineageTag: eca73ad1-616b-5e6d-ab93-23239838ecb6
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = User
+
+	column 'Seller Region'
+		dataType: string
+		lineageTag: 04542d45-631e-5ef7-a7be-66b60d710008
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	partition Seller = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DatabaseName),
+				    Data = Source{[Schema="rpt",Item="dim_seller"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

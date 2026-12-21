@@ -1,0 +1,83 @@
+table Date
+	lineageTag: 20134588-f146-55d0-9f8e-3dcf77cd758e
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: aa479bae-58b8-5b29-aadb-793da83bf16f
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: e1eade95-c0e7-5182-b714-42ca42ecae42
+		summarizeBy: none
+		sourceColumn: year_no
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: ee244feb-735e-5d41-912f-f55738a32546
+		summarizeBy: none
+		sourceColumn: quarter_no
+
+		annotation SummarizationSetBy = User
+
+	column 'Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b229fd97-7b3c-5ae0-a815-e5b68c9eff1b
+		summarizeBy: none
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 1350aa17-a1ff-5ecf-8eb8-ebee70eae48b
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 0e967282-5d32-5a44-86b0-92e83a6ba471
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Weekday
+		dataType: string
+		lineageTag: e500fcf2-1c2e-50bc-85aa-1e2e222617b0
+		summarizeBy: none
+		sourceColumn: weekday_name
+
+		annotation SummarizationSetBy = User
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DatabaseName),
+				    Data = Source{[Schema="rpt",Item="dim_date"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

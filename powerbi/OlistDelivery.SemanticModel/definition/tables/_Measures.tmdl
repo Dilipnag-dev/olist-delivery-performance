@@ -1,0 +1,255 @@
+table _Measures
+	lineageTag: 4a369416-5587-5e23-b5c9-6feb026a1c76
+
+	/// Number of delivered orders
+	measure 'Delivered Orders' = COUNTROWS ( Delivery )
+		formatString: #,##0
+		displayFolder: 1 Core
+		lineageTag: b6902bed-87c9-545e-ad38-b62ac5eb7cc9
+
+	/// Orders that arrived after the promised day
+	measure 'Late Orders' = CALCULATE ( [Delivered Orders], KEEPFILTERS ( Delivery[Is Late] = 1 ) )
+		formatString: #,##0
+		displayFolder: 1 Core
+		lineageTag: 80e5a381-607a-5768-83a2-4ae3db6d5a32
+
+	/// Share of orders that were late
+	measure 'Late %' = DIVIDE ( [Late Orders], [Delivered Orders] )
+		formatString: 0.0%
+		displayFolder: 1 Core
+		lineageTag: 7a76203d-4f04-5b34-82c3-ea62d7ed5984
+
+	/// Share of orders delivered by the promised day
+	measure 'On-Time %' = DIVIDE ( [Delivered Orders] - [Late Orders], [Delivered Orders] )
+		formatString: 0.0%
+		displayFolder: 1 Core
+		lineageTag: 481e0581-f55a-5eb7-826d-3f6d54234245
+
+	/// Purchase to delivery
+	measure 'Avg Delivery Days' = AVERAGE ( Delivery[Total Days] )
+		formatString: 0.0
+		displayFolder: 1 Core
+		lineageTag: d9ffceb8-1e54-5eb6-9650-0a83ac7766a6
+
+	/// Straight-line seller to customer distance
+	measure 'Avg Distance Km' = AVERAGE ( Delivery[Distance Km] )
+		formatString: #,##0
+		displayFolder: 1 Core
+		lineageTag: 8aa76c0d-9de3-5541-a426-71126ebddce7
+
+	/// Purchase to payment approval
+	measure 'Approval Days' = AVERAGE ( Delivery[Approval Days Raw] )
+		formatString: 0.0
+		displayFolder: 2 Root cause
+		lineageTag: e21c7fe2-6bdd-55c5-90b0-051a136285cc
+
+	/// Approval to carrier handover
+	measure 'Seller Dispatch Days' = AVERAGE ( Delivery[Seller Days Raw] )
+		formatString: 0.0
+		displayFolder: 2 Root cause
+		lineageTag: ee90d8a3-0265-5cee-a12f-97a4f8c48675
+
+	/// Carrier handover to customer
+	measure 'Carrier Transit Days' = AVERAGE ( Delivery[Transit Days Raw] )
+		formatString: 0.0
+		displayFolder: 2 Root cause
+		lineageTag: b4b0971d-f936-52df-b371-0c7d9319ef57
+
+	/// Each delay cause as a share of all late orders
+	measure 'Share of Late Orders' = DIVIDE ( [Late Orders], CALCULATE ( [Late Orders], ALLSELECTED ( Delivery[Delay Cause] ) ) )
+		formatString: 0.0%
+		displayFolder: 2 Root cause
+		lineageTag: e4a18852-17b2-5e64-ab65-bbc0115d35c2
+
+	/// Late orders where the seller missed the dispatch deadline
+	measure 'Seller-Caused Late Orders' = CALCULATE ( [Late Orders], KEEPFILTERS ( Delivery[Delay Cause] IN { "Seller", "Both" } ) )
+		formatString: #,##0
+		displayFolder: 2 Root cause
+		lineageTag: 82362f3d-ebe6-5a05-aa39-fb3332f710d1
+
+	/// Late % only for routes with at least 1% of orders, so tiny routes do not mislead
+	measure 'Late % (busy routes)' =
+			VAR RouteShare = DIVIDE ( [Delivered Orders], CALCULATE ( [Delivered Orders], ALLSELECTED ( Delivery[Route] ) ) )
+			RETURN IF ( RouteShare >= 0.01, [Late %] )
+		formatString: 0.0%
+		displayFolder: 2 Root cause
+		lineageTag: 069c67d3-1603-59d8-bff3-16c93ffbe573
+
+	/// Average review, 1 to 5
+	measure 'Avg Review' = AVERAGE ( Delivery[Review Score] )
+		formatString: 0.00
+		displayFolder: 3 Impact
+		lineageTag: 6e7179de-ddf3-59d2-bd00-7f5b3f886a10
+
+	/// Share of reviews with 1 or 2 stars. ">= 1" keeps blank reviews out, because DAX treats blank as 0
+	measure 'Bad Review %' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( Delivery ), KEEPFILTERS ( Delivery[Review Score] >= 1 && Delivery[Review Score] <= 2 ) ),
+			    COUNT ( Delivery[Review Score] )
+			)
+		formatString: 0.0%
+		displayFolder: 3 Impact
+		lineageTag: deec3bdb-95a1-5630-bd68-1841f82553b8
+
+	/// Average review of on-time orders
+	measure 'Avg Review (On Time)' = CALCULATE ( [Avg Review], Delivery[Is Late] = 0 )
+		formatString: 0.00
+		displayFolder: 3 Impact
+		lineageTag: e79c622c-4c8b-5708-8f0b-1e0971fd20e4
+
+	/// Average review of late orders
+	measure 'Avg Review (Late)' = CALCULATE ( [Avg Review], Delivery[Is Late] = 1 )
+		formatString: 0.00
+		displayFolder: 3 Impact
+		lineageTag: ef46f651-1cc7-5d8b-bc2e-3f2574afea7a
+
+	/// Bad reviews among on-time orders
+	measure 'Bad Review % (On Time)' = CALCULATE ( [Bad Review %], Delivery[Is Late] = 0 )
+		formatString: 0.0%
+		displayFolder: 3 Impact
+		lineageTag: 0762c4bf-c449-55b4-9844-4ddd32516a83
+
+	/// Bad reviews among late orders
+	measure 'Bad Review % (Late)' = CALCULATE ( [Bad Review %], Delivery[Is Late] = 1 )
+		formatString: 0.0%
+		displayFolder: 3 Impact
+		lineageTag: b9cdd15a-b9e5-5166-847b-81018367bfd3
+
+	/// Product value of late orders. This is revenue at risk, not revenue lost
+	measure 'Late Order Value' = CALCULATE ( SUM ( Delivery[Product Value] ), KEEPFILTERS ( Delivery[Is Late] = 1 ) )
+		formatString: "R$ "#,##0
+		displayFolder: 3 Impact
+		lineageTag: f357b14b-b26c-5091-b834-210a399e1304
+
+	/// Keeps only the 10 largest categories
+	measure 'Late Order Value (top 10 categories)' =
+			IF (
+			    RANKX ( ALLSELECTED ( 'Product'[Category] ), [Late Order Value],, DESC ) <= 10,
+			    [Late Order Value]
+			)
+		formatString: "R$ "#,##0
+		displayFolder: 3 Impact
+		lineageTag: 1c8eec38-5aa9-5621-abb5-5235e60dde19
+
+	/// Late % only for states with at least 0.5% of orders
+	measure 'Late % (larger states)' =
+			VAR StateShare = DIVIDE ( [Delivered Orders], CALCULATE ( [Delivered Orders], ALLSELECTED ( Customer[Customer State] ) ) )
+			RETURN IF ( StateShare >= 0.005, [Late %] )
+		formatString: 0.0%
+		displayFolder: 4 Action
+		lineageTag: 47572b4e-e2b5-57e3-88fb-75293f4f4eab
+
+	/// Late orders above what the overall rate would give. Shows only states 10 or more above
+	measure 'Excess Late Orders' =
+			VAR OverallRate = CALCULATE ( [Late %], ALLSELECTED ( Customer[Customer State] ) )
+			VAR Excess = [Late Orders] - [Delivered Orders] * OverallRate
+			RETURN IF ( Excess >= 10, Excess )
+		formatString: #,##0
+		displayFolder: 4 Action
+		lineageTag: 2965338e-4868-56e7-b8d0-4fd4eee868b6
+
+	/// Keeps only the 10 routes with the most late orders
+	measure 'Late Orders (top 10 routes)' =
+			IF (
+			    RANKX ( ALLSELECTED ( Delivery[Route] ), [Late Orders],, DESC ) <= 10,
+			    [Late Orders]
+			)
+		formatString: #,##0
+		displayFolder: 4 Action
+		lineageTag: 4172cba2-78e4-549a-8202-9e7707f35c15
+
+	/// Weight of the Sao Paulo to Rio lane
+	measure 'SP > RJ Share of Late Orders' =
+			DIVIDE (
+			    CALCULATE ( [Late Orders], Delivery[Route] = "SP > RJ" ),
+			    [Late Orders]
+			)
+		formatString: 0.0%
+		displayFolder: 4 Action
+		lineageTag: 67dee11c-ed12-58b2-9e5b-75b6e7d9b2b8
+
+	/// Late orders avoided if Rio performed like Minas Gerais, a similar distance
+	measure 'Avoidable Late Orders (SP > RJ)' =
+			VAR TargetRate = CALCULATE ( [Late %], Delivery[Route] = "SP > MG" )
+			VAR LaneOrders = CALCULATE ( [Delivered Orders], Delivery[Route] = "SP > RJ" )
+			VAR LaneLate = CALCULATE ( [Late Orders], Delivery[Route] = "SP > RJ" )
+			RETURN LaneLate - LaneOrders * TargetRate
+		formatString: #,##0
+		displayFolder: 4 Action
+		lineageTag: 711c25ca-28c9-59ae-a77e-ed0a2a0dedb5
+
+	/// How concentrated seller-caused delays are
+	measure 'Top 50 Sellers Share of Seller-Caused' =
+			DIVIDE (
+			    SUMX (
+			        TOPN ( 50, ALLSELECTED ( Seller[Seller Code] ), [Seller-Caused Late Orders], DESC, Seller[Seller Code], ASC ),
+			        [Seller-Caused Late Orders]
+			    ),
+			    [Seller-Caused Late Orders]
+			)
+		formatString: 0.0%
+		displayFolder: 4 Action
+		lineageTag: 125f0885-b098-51e7-acc6-2a14d42e13e7
+
+	/// Chart title that updates with the slicers
+	measure 'Title Trend' =
+			VAR Months = ADDCOLUMNS ( VALUES ( 'Date'[Month] ), "@Rate", [Late %] )
+			VAR Peak = TOPN ( 1, Months, [@Rate], DESC )
+			RETURN "Late deliveries peaked in " & FORMAT ( MAXX ( Peak, 'Date'[Month] ), "mmm yyyy" ) & " at " & FORMAT ( MAXX ( Peak, [@Rate] ), "0.0%" )
+		displayFolder: 5 Titles
+		lineageTag: aeb0e8b6-a4e8-5c97-842f-4c36c261dacb
+
+	/// Chart title that updates with the slicers
+	measure 'Title States' =
+			VAR States = ADDCOLUMNS ( VALUES ( Customer[Customer State] ), "@Rate", [Late % (larger states)] )
+			VAR Worst = TOPN ( 1, States, [@Rate], DESC )
+			RETURN MAXX ( Worst, Customer[Customer State] ) & " has the highest late rate: " & FORMAT ( MAXX ( Worst, [@Rate] ), "0.0%" )
+		displayFolder: 5 Titles
+		lineageTag: e15a71c1-2fa2-5a84-b300-bfd145f390d1
+
+	/// Chart title that updates with the slicers
+	measure 'Title Stages' =
+			VAR Extra =
+			    CALCULATE ( [Carrier Transit Days], Delivery[Is Late] = 1 )
+			        - CALCULATE ( [Carrier Transit Days], Delivery[Is Late] = 0 )
+			RETURN "Late orders spend " & FORMAT ( Extra, "0" ) & " extra days with the carrier"
+		displayFolder: 5 Titles
+		lineageTag: 4dcc271e-1c47-587e-869e-74d7290fcf6e
+
+	/// Chart title that updates with the slicers
+	measure 'Title Cause' = "Carrier stage alone: " & FORMAT ( DIVIDE ( CALCULATE ( [Late Orders], Delivery[Delay Cause] = "Carrier" ), [Late Orders] ), "0%" ) & " of late orders"
+		displayFolder: 5 Titles
+		lineageTag: 8f2215ce-0652-57a6-ae3c-be78dba8c4be
+
+	/// Chart title that updates with the slicers
+	measure 'Title Review' = "Reviews drop from " & FORMAT ( [Avg Review (On Time)], "0.0" ) & " on time to " & FORMAT ( [Avg Review (Late)], "0.0" ) & " when late"
+		displayFolder: 5 Titles
+		lineageTag: 470fb0c0-ba41-5b0c-8fbf-29a159d7d946
+
+	/// Chart title that updates with the slicers
+	measure 'Title Excess' =
+			VAR States = ADDCOLUMNS ( VALUES ( Customer[Customer State] ), "@Excess", [Excess Late Orders] )
+			VAR Worst = TOPN ( 1, States, [@Excess], DESC )
+			RETURN MAXX ( Worst, Customer[Customer State] ) & ": " & FORMAT ( MAXX ( Worst, [@Excess] ), "#,##0" ) & " more late than expected"
+		displayFolder: 5 Titles
+		lineageTag: 8b099a44-3ed8-5ac3-823d-1b8971ccd16f
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 2a37b695-4a23-502c-acfb-ea20eb2a3313
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

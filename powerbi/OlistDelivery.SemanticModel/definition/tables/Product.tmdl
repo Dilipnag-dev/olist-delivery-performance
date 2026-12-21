@@ -1,0 +1,33 @@
+table Product
+	lineageTag: a7154161-f9f3-5f39-b13e-476f18af0831
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: afc8cc91-8b93-57ea-ab48-9ea43fea557f
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column Category
+		dataType: string
+		lineageTag: 254361fb-7a4d-5faa-88ad-15b86d7f924e
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DatabaseName),
+				    Data = Source{[Schema="rpt",Item="dim_product"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

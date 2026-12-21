@@ -1,0 +1,9 @@
+# data is downloaded by the pipeline, never committed
+data/raw/*.csv
+data/processed/*.csv
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+# Power BI local files
+**/.pbi/
