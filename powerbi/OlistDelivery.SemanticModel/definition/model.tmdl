@@ -20,3 +20,5 @@ ref table Seller
 ref table Product
 ref table Delivery
 
+ref cultureInfo en-US
+

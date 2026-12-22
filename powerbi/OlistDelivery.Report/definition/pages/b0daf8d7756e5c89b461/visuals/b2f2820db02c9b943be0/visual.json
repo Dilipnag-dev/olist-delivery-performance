@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "7b052929ab595bbf81c3",
+  "name": "b2f2820db02c9b943be0",
   "position": {
-    "x": 786,
-    "y": 192,
-    "z": 3400,
-    "height": 504,
-    "width": 470,
-    "tabOrder": 3400
+    "x": 790,
+    "y": 191.66666666666669,
+    "z": 3301,
+    "height": 503.33333333333337,
+    "width": 466.66666666666669,
+    "tabOrder": 3301
   },
   "visual": {
     "visualType": "tableEx",
@@ -27,8 +27,8 @@
                 }
               },
               "queryRef": "Seller.Seller Code",
-              "nativeQueryRef": "Seller Code",
-              "active": true
+              "nativeQueryRef": "Seller",
+              "displayName": "Seller"
             },
             {
               "field": {
@@ -42,8 +42,8 @@
                 }
               },
               "queryRef": "Seller.Seller State Code",
-              "nativeQueryRef": "Seller State Code",
-              "active": true
+              "nativeQueryRef": "State",
+              "displayName": "State"
             },
             {
               "field": {
@@ -57,8 +57,8 @@
                 }
               },
               "queryRef": "_Measures.Delivered Orders",
-              "nativeQueryRef": "Delivered Orders",
-              "active": false
+              "nativeQueryRef": "Orders",
+              "displayName": "Orders"
             },
             {
               "field": {
@@ -72,8 +72,7 @@
                 }
               },
               "queryRef": "_Measures.Late %",
-              "nativeQueryRef": "Late %",
-              "active": false
+              "nativeQueryRef": "Late %"
             },
             {
               "field": {
@@ -87,8 +86,8 @@
                 }
               },
               "queryRef": "_Measures.Seller-Caused Late Orders",
-              "nativeQueryRef": "Seller-Caused Late Orders",
-              "active": false
+              "nativeQueryRef": "Seller-Caused ",
+              "displayName": "Seller-Caused "
             },
             {
               "field": {
@@ -102,8 +101,8 @@
                 }
               },
               "queryRef": "_Measures.Avg Review",
-              "nativeQueryRef": "Avg Review",
-              "active": false
+              "nativeQueryRef": "Review",
+              "displayName": "Review"
             }
           ]
         }
@@ -125,35 +124,6 @@
           }
         ]
       }
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Sellers to contact first'"
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "drillFilterOtherVisuals": true
   }

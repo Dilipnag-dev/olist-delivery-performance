@@ -5,7 +5,7 @@
 An end-to-end data project on **96,203 real delivered orders** from Olist, a Brazilian marketplace (Jan 2017 to Aug 2018): Python ETL, a SQL Server star schema, statistical analysis and a 4-page Power BI report.
 
 ![Executive overview](docs/images/page1_executive_overview.png)
-*Layout preview drawn in Python from the project data.*
+
 
 ## Key findings
 
